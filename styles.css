@@ -1,0 +1,408 @@
+/* リセット & ベーススタイル */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* ヘッダー */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.meta-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.meta-item .label {
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.meta-item .value {
+    opacity: 1;
+}
+
+/* セクション共通 */
+section {
+    padding: 40px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #333;
+    border-left: 5px solid #667eea;
+    padding-left: 15px;
+}
+
+/* サマリー */
+.summary {
+    background: #f8f9fa;
+}
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.summary-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* 決定事項カード */
+.decisions {
+    background: white;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+}
+
+.card-header.priority-high {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.card-header.priority-medium {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.card-header.priority-low {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.decision-content h4,
+.decision-background h4 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.decision-content {
+    margin-bottom: 20px;
+}
+
+.decision-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.decision-content li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+}
+
+.decision-content li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.decision-background {
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.decision-background p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* アクションプラン */
+.action-plan {
+    background: #f8f9fa;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.action-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.action-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.action-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.action-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.action-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.action-table tbody tr.priority-high {
+    background: #fff5f5;
+}
+
+.action-table tbody tr.priority-high:hover {
+    background: #ffe5e5;
+}
+
+.assignee {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+}
+
+.assignee-seiya {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.assignee-atsuki {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.assignee-hiroki {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* 次回会議 */
+.next-meeting {
+    background: white;
+}
+
+.next-meeting-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.info-card .date {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.info-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.info-card li {
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+}
+
+.info-card li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 30px 20px;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .meta-info {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    section {
+        padding: 25px 20px;
+    }
+
+    section h2 {
+        font-size: 1.5rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-table {
+        font-size: 0.9rem;
+    }
+
+    .action-table th,
+    .action-table td {
+        padding: 12px 8px;
+    }
+
+    .next-meeting-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .action-table {
+        font-size: 0.85rem;
+    }
+
+    .action-table th,
+    .action-table td {
+        padding: 10px 6px;
+    }
+}
+
+/* 印刷用スタイル */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .header {
+        background: #667eea !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .card {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .action-table {
+        page-break-inside: auto;
+    }
+
+    .action-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    section {
+        page-break-inside: avoid;
+    }
+}
+
